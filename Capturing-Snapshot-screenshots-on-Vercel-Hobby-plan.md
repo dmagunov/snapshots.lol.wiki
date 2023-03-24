@@ -30,8 +30,4 @@ What about firing the screenshot creation service from the Next.js API route but
 
 It's pretty simple, requires minimal effort, and works without compromising the Hobby plan boundaries (on my localhost :|).
 
-<iframe width="560" height="315"
-src="https://www.youtube.com/embed/iJ0YDFTP7Vc" 
-frameborder="0" 
-allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" 
-allowfullscreen></iframe>
+[![Watch video](https://i.ytimg.com/vi/iJ0YDFTP7Vc/maxresdefault.jpg)](https://www.youtube.com/watch?v=iJ0YDFTP7Vc "Watch video")
