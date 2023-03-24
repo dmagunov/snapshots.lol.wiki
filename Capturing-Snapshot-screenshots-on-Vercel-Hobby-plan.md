@@ -24,10 +24,12 @@ Move Next.js app to AWS Amplify. However, as I found out, it [does not fully sup
 
 #### Solution
 
-What about firing the screenshot creation service from the Next.js API route but not waiting for screenshot creation completion? Instead, I can return to client a screenshot image URL that will be created and uploaded to an S3 bucket later. On the client side, I have a JavaScript Image object with [onError](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/img#image_loading_errors) and onLoad events. Therefore, I can implement retry logic until the image is successfully loaded and the onLoad event is fired. On onError, I will rerender the image component after a certain timeout. At the same time, the screenshot creation service will take a screenshot and put the image into the S3 bucket.
-
 ![Snapshot creation diagram](./assets/images/snapshot-screenshot-creation.png)
 
+What about firing the screenshot creation service from the Next.js API route but not waiting for screenshot creation completion? Instead, I can return to client a screenshot image URL that will be created and uploaded to an S3 bucket later. On the client side, I have a JavaScript Image object with [onError](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/img#image_loading_errors) and onLoad events. Therefore, I can implement retry logic until the image is successfully loaded and the onLoad event is fired. On onError, I will rerender the image component after a certain timeout. At the same time, the screenshot creation service will take a screenshot and put the image into the S3 bucket.
+
 It's pretty simple, requires minimal effort, and works without compromising the Hobby plan boundaries (on my localhost :|).
+
+Here the short video of the process:
 
 [![Watch video](https://i.ytimg.com/vi/iJ0YDFTP7Vc/maxresdefault.jpg)](https://www.youtube.com/watch?v=iJ0YDFTP7Vc "Watch video")
