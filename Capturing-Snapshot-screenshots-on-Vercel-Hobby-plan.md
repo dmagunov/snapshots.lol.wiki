@@ -24,7 +24,7 @@ Move Next.js app to AWS Amplify. However, as I found out, it [does not fully sup
 
 #### Solution
 
-![Snapshot creation diagram](./assets/images/snapshot-screenshot-creation.png)
+![Snapshot creation diagram](./assets/capturing-snapshot-screenshots-on-vercel-hobby-plan/0-snapshot-screenshot-creation-diagram.png)
 
 What about firing the screenshot creation service from the Next.js API route but not waiting for screenshot creation completion? Instead, I can return to client a screenshot image URL that will be created and uploaded to an S3 bucket later. On the client side, I have a JavaScript Image object with [onError](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/img#image_loading_errors) and onLoad events. Therefore, I can implement retry logic until the image is successfully loaded and the onLoad event is fired. On onError, I will rerender the image component after a certain timeout. At the same time, the screenshot creation service will take a screenshot and put the image into the S3 bucket.
 
