@@ -10,19 +10,24 @@ What can I do without moving to the paid plan (too easy :)?
 
 _Sidenote: I have a dedicated Linux server and AWS account with bonuses from [AWS Activate program](https://aws.amazon.com/activate/)_
 
-#### First idea
+### First idea. Use a dedicated Linux server for screenshot creation service
 
 Move the screenshot creation service from AWS Lambda to a dedicated Linux server or EC2 instance. It may make the service run faster, but the Snapshot web page's performance will still be a bottleneck. Not an option.
 
-#### Second one
+### Second idea. Move Next.js app out from Vercel infrastructure
 
 Move the Next.js app from Vercel to a dedicated Linux server or [EC2 instance](https://gist.github.com/ArcRanges/3d1d95421984c40fffaf3fabc9ea7396). This will fix all issues, but I will need to re-implement all the CD pipelines and set up the environment. It sounds like an "interesting journey," but I am not sure if I want to invest time (and my nervous system) into this right now.
 
-#### Third
+**Update**: As I discovered, there are several projects that can help with this "journey":
 
-Move Next.js app to AWS Amplify. However, as I found out, it [does not fully supports Next.js projects](https://docs.aws.amazon.com/amplify/latest/userguide/ssr-Amplify-support.html). For example, on-demand revalidation will not work, but I need this feature to [dynamically generate](https://nextjs.org/docs/basic-features/data-fetching/incremental-static-regeneration) Snapshots pages after they have been minted. So, this is also not an option.
+- [Next.js serverless component for AWS Lambda@Edge](https://github.com/serverless-nextjs/serverless-next.js)
+- [SST](https://github.com/serverless-stack/sst)
 
-#### Solution
+### Third idea. Move Next.js app to AWS Amplify
+
+However, as I found out, it [does not fully supports Next.js projects](https://docs.aws.amazon.com/amplify/latest/userguide/ssr-Amplify-support.html). For example, on-demand revalidation will not work, but I need this feature to [dynamically generate](https://nextjs.org/docs/basic-features/data-fetching/incremental-static-regeneration) Snapshots pages after they have been minted. So, this is also not an option.
+
+### Solution
 
 ![Snapshot creation diagram](./assets/capturing-snapshot-screenshots-on-vercel-hobby-plan/0-snapshot-screenshot-creation-diagram.png)
 
