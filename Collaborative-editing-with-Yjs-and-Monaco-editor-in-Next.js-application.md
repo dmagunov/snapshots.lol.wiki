@@ -2,7 +2,7 @@
 
 ### What is collaborative editing?
 
-Collaborative editing is a process in which multiple users work together to create or edit a document or piece of content. In my case, to edit a JSON file with snapshot metadata.
+Collaborative editing is a process in which multiple users work together to create or edit a document. In my case, to edit a JSON file with snapshot metadata.
 
 ![Collaborative editing](./assets/collaborative-editing/0-collaborative-editing.gif)
 
@@ -19,7 +19,7 @@ Collaborative editing is a process in which multiple users work together to crea
 
 For online code editing, I'm using [Monaco editor](https://microsoft.github.io/monaco-editor/), a browser-based code editor that was developed by Microsoft and used in many of its products, including Visual Studio Code.
 
-For a collaboration - [Yjs](https://yjs.dev/), an open-source real-time collaboration framework, which allows multiple users to simultaneously edit the same document in real time, with changes being synchronized across all users' devices as they occur.
+For a collaboration - [Yjs](https://yjs.dev/), an open-source real-time collaboration framework, which allows multiple users to simultaneously edit the same document, with changes synchronized across all users' devices.
 
 <details>
   <summary><u>How Yjs works?</u></summary>
@@ -37,7 +37,7 @@ The first task was to get Monaco editor working in the Next.js app.
 
 If we try to install Monaco editor package and import it into our app, we will receive multiple errors, such as [Global CSS cannot be imported from within node_modules](https://nextjs.org/docs/messages/css-npm) or `module build failed: Error: Final loader didn't return a Buffer or String and others`.
 
-It happens because of the way Next.js handles CSS imports from node_modules, as well as potential conflicts with Monaco Editor's own module system. Additionally, Monaco Editor requires a browser environment to function properly, which can cause additional issues when using it with SSR framework like Next.js.
+It happens because of the way Next.js handles CSS imports from node_modules, as well as potential conflicts with Monaco Editor's own module system. Additionally, Monaco Editor requires a browser environment to function properly, which can cause additional issues when using it with an SSR framework like Next.js.
 
 I found at least two ways how to handle this, for both of them I will be using [@monaco-editor/react](https://github.com/suren-atoyan/monaco-react#readme) package, which is a Monaco editor wrapper for easy, one-line integration with any React application.
 
@@ -54,11 +54,11 @@ loader.config({
 });
 ```
 
-Not a super elegant solution since we still need to have Monaco editor as an npm dependency. But this is a quick and easy solution, and it works without any issues.
+Not a super elegant solution since we still need to have Monaco editor as an npm dependency, but this is a quick and easy solution, and it works without any issues.
 
 #### Solution 2. Load Monaco editor from node_modules
 
-To do this, we will need to make several steps.
+To do this, we'll' need to follow several steps.
 
 First, we need to install [next-transpile-modules](https://github.com/martpie/next-transpile-modules) package ([not needed](https://github.com/martpie/next-transpile-modules/releases/tag/the-end) if you are using Next.js >= 13.1)
 and [monaco-editor-webpack-plugin](https://github.com/microsoft/monaco-editor/tree/main/webpack-plugin)
@@ -82,7 +82,7 @@ module.exports = withTM({
 });
 ```
 
-It will transpile modules from node_modules using Next.js Babel configuration and fix all import issues like importing CSS files from node_modules and others. And MonacoWebpackPlugin will bundle specified language worker files, needed to provide syntax highlighting.
+It will transpile modules from `node_modules` using Next.js Babel configuration and fix all import issues like importing CSS files from `node_modules` and others. `MonacoWebpackPlugin` will bundle specified language worker files, needed to provide syntax highlighting.
 
 Then we can use it like this:
 
@@ -128,7 +128,7 @@ export default function Editor() {
 }
 ```
 
-**Important note:** as I found with this solution and with a Monaco editor version 0.37.1 editor content hover widget is not working as expected (needed to show tooltips and suggestions), because of errors being thrown when we move the mouse over the editor content. That is why I disabled it via options (needs further investigation).
+**Important note:** I found the Monaco editor version 0.37.1 content hover widget doesn't work as expected (needed to show tooltips and suggestions), because of errors thrown when we move the mouse over the editor content. That is why I disabled it via options (this needs further investigation).
 
 Further reading:
 
@@ -156,7 +156,7 @@ Y.applyUpdate(myDoc, fromBase64(template));
 
 ![out of sync cursor position](./assets/collaborative-editing/3-cursor-out-synced.gif)
 
-When multiple users edit a document using different operating systems, the cursor position may become out of sync. This happens because of different operating systems use different line endings formats. For instance, Windows uses \r\n, while Unix/MacOS uses \n. When a user types something in the code editor, the cursor position is calculated with consideration of the line ending symbol(s)
+When multiple users edit a document using different operating systems, the cursor position may become out of sync. This happens because of different operating systems use different line endings formats. For instance, Windows uses `\r\n`, while Unix/MacOS uses `\n`. When a user types something in the code editor, the cursor position is calculated with consideration of the line ending symbol(s)
 `[line: x, column: y]`.
 
 In order to fix this we need to specify the line endings for the editor model.
@@ -185,7 +185,7 @@ Yjs was already imported. This breaks constructor checks and will lead to issues
 
 ```
 
-It happens due to webpack imports both CommonJS and ESM modules from y-websocket package. There are two possible solutions for this issue:
+This happens due to webpack imports both CommonJS and ESM modules from y-websocket package. There are two possible solutions for this issue:
 
 First one is to fork the y-websocket package and change the way how it exports modules, by adding `"type": "module"` to the y-websocket package.json file. The second one is by using `next-transpile-modules` and pass y-websocket package to it. In order to do it we need to update next.config.js file:
 
