@@ -7,9 +7,9 @@ Collaborative editing is a process in which multiple users work together to crea
 ![Collaborative editing](./assets/collaborative-editing/0-collaborative-editing.gif)
 
 <details>
-  <summary><u>How does it work on snapshots.lol?</u></summary>
+  <summary><u>How does it work at The NFT Snapshot?</u></summary>
   <p></p>
-  <p>When a user enters an URL of a non-existing snapshot in the browser's address bar, such as <code>https://snapshots.lol/snapshot-name</code>, he will be automatically redirected to the snapshot editing page with a JSON metadata file opened in the online code editor. Each subsequent user who opens the same page will be able to join in real-time collaborative editing of this metadata file.</p>
+  <p>When a user enters an URL of a non-existing snapshot in the browser's address bar, such as <code>https://thenftsnapshot.com/snapshot-name</code>, he will be automatically redirected to the snapshot editing page with a JSON metadata file opened in the online code editor. Each subsequent user who opens the same page will be able to join in real-time collaborative editing of this metadata file.</p>
 
   <p>
     <img src="./assets/collaborative-editing/1-snapshot-editor.gif" alt="Snapshot editor page">
@@ -193,7 +193,7 @@ First one is to fork the y-websocket package and change the way how it exports m
 const withTM = require("next-transpile-modules")(["y-websocket"]);
 ```
 
-Despite these challenges, collaborative editing was successfully implemented in the Snapshot.lol. Try [here](https://snapshots.lol/lol)
+Despite these challenges, collaborative editing was successfully implemented in the NFT Snapshot. Try [here](https://thenftsnapshot.com/lol)
 
 Useful links:
 
